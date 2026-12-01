@@ -1,12 +1,11 @@
 ##This is going to show the test cases for the code 
 import random
+from feature1 import SmartHomeDevice, SmartCamera, SmartThermo, SmartDoor
 
-import feature1
-
-newdevice=feature1.SmartHomeDevice()
-camera1=feature1.SmartCamera()
-thermo1=feature1.SmartThermo()
-frontdoor=feature1.SmartDoorLock()
+newdevice=SmartHomeDevice()
+camera1=SmartCamera()
+thermo1=SmartThermo()
+frontdoor=SmartDoor()
 
 """
 general attributes to track for all devices
@@ -54,8 +53,8 @@ invalidRead= 0
 
 #will updated to a 24 hours loop with 60 miniutes to simulate daily checks 
 for i in range(0, 10):
-       print("Probing...")
-       print("Checking device network environment status...")
+    print("Probing...")
+    print("Checking device network environment status...")
 
     for j in range(0, 10):
         var1 = random.randrange(1, 10)

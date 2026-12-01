@@ -3,8 +3,8 @@
 #Smart-Home Device Monitoring 
 
 #Parent Class for  devices (general attributes)
-<<<<<<< Updated upstream
-=======
+# <<<<<<< Updated upstream
+# =======
 
 class SmartHomeDevice:
     def __init__(self, power=False, connected=False, software=False, status="stable", sound="Beep", volume=50, sourceip="XXX.XXX.XXX.XXX", destip="XXX.XXX.XXX.XXX", port=8080, working=False):
@@ -76,52 +76,50 @@ class SmartHomeDevice:
     def unstable_state(self, value):
          match value:
             case 1:
-            #device is completely down
-            self.power = False
-            self.connected = False
-            self.software =False
-            self.status = "unstable"
-            self.sound = None
-            self.volume = 0
-            self.sourceip = "XXX.XXX.XXX.XXX"
-            self.destip = "XXX.XXX.XXX.XXX"
-            self.port = 3000
-            self.working = False
-
-
+                # device is completely down
+                self.power = False
+                self.connected = False
+                self.software = False
+                self.status = "unstable"
+                self.sound = None
+                self.volume = 0
+                self.sourceip = "XXX.XXX.XXX.XXX"
+                self.destip = "XXX.XXX.XXX.XXX"
+                self.port = 3000
+                self.working = False
             case 2:
             #device is working but not connected to the network
-            self.power = True
-            self.connected = False
-            self.software =True
-            self.status = "unstable"
-            self.sound = None
-            self.volume = 0
-            self.sourceip = "XXX.XXX.XXX.XXX"
-            self.destip = "XXX.XXX.XXX.XXX"
-            self.port = 80
-            self.working = True
+                self.power = True
+                self.connected = False
+                self.software =True
+                self.status = "unstable"
+                self.sound = None
+                self.volume = 0
+                self.sourceip = "XXX.XXX.XXX.XXX"
+                self.destip = "XXX.XXX.XXX.XXX"
+                self.port = 80
+                self.working = True
             
 
             case 3:
             #device is not working but it is connected to the network
-            self.power = True
-            self.connected = True
-            self.software =False
-            self.status = "unstable"
-            self.sound = None
-            self.volume = 0
-            self.sourceip = "192.168.22.31"
-            self.destip = "127.231.93.24"
-            self.port = 3000
-            self.working = False
+                self.power = True
+                self.connected = True
+                self.software =False
+                self.status = "unstable"
+                self.sound = None
+                self.volume = 0
+                self.sourceip = "192.168.22.31"
+                self.destip = "127.231.93.24"
+                self.port = 3000
+                self.working = False
             
 
     
  
 
     #follow this same format for th rest of the methods
-class SmartTherm(SmartHomeDevice):
+class SmartThermo(SmartHomeDevice):
     def __init__(self, power=False, connected=False, software=False, status="stable", sound="Beep", sourceip="XXX.XXX.XXX.XXX", destip="XXX.XXX.XXX.XXX", port=8080, working=False, volume=50):
         super().__init__(power=False, connected=False, software=False, status="stable", sound="Beep", sourceip="XXX.XXX.XXX.XXX", destip="XXX.XXX.XXX.XXX", port=8080, working=False, volume=50)
         self.temprature = 72
@@ -163,50 +161,50 @@ class SmartTherm(SmartHomeDevice):
         match value:
             case 1:
             #device is completely down
-            self.power = False
-            self.connected = False
-            self.software = False
-            self.status = "unstable"
-            self.sound = None
-            self.volume = 0
-            self.sourceip = "XXX.XXX.XXX.XXX"
-            self.destip = "XXX.XXX.XXX.XXX"
-            self.port = 3000
-            self.working = False
-            self.temprature = 0
-            self.valid_temp = False
+                self.power = False
+                self.connected = False
+                self.software = False
+                self.status = "unstable"
+                self.sound = None
+                self.volume = 0
+                self.sourceip = "XXX.XXX.XXX.XXX"
+                self.destip = "XXX.XXX.XXX.XXX"
+                self.port = 3000
+                self.working = False
+                self.temprature = 0
+                self.valid_temp = False
 
 
             case 2:
             #device is working but not connected to the network
-            self.power = True
-            self.connected = False
-            self.software =True
-            self.status = "unstable"
-            self.sound = None
-            self.volume = 0
-            self.sourceip = "XXX.XXX.XXX.XXX"
-            self.destip = "XXX.XXX.XXX.XXX"
-            self.port = 80
-            self.working = False
-            self.temprature = 72
-            self.valid_temp = False
+                self.power = True
+                self.connected = False
+                self.software =True
+                self.status = "unstable"
+                self.sound = None
+                self.volume = 0
+                self.sourceip = "XXX.XXX.XXX.XXX"
+                self.destip = "XXX.XXX.XXX.XXX"
+                self.port = 80
+                self.working = False
+                self.temprature = 72
+                self.valid_temp = False
  
 
             case 3:
             #device is working but temperature is not valid
-            self.power = True
-            self.connected = True
-            self.software = False
-            self.status = "unstable"
-            self.sound = None
-            self.volume = 0
-            self.sourceip = "192.168.22.17"
-            self.destip = "127.231.93.10"
-            self.port = 3000
-            self.working = False
-            self.temprature = 99
-            self.valid_temp = False
+                self.power = True
+                self.connected = True
+                self.software = False
+                self.status = "unstable"
+                self.sound = None
+                self.volume = 0
+                self.sourceip = "192.168.22.17"
+                self.destip = "127.231.93.10"
+                self.port = 3000
+                self.working = False
+                self.temprature = 99
+                self.valid_temp = False
 
 
 class SmartDoor(SmartHomeDevice):
@@ -236,7 +234,7 @@ class SmartDoor(SmartHomeDevice):
         
 
     #method to set a stable state for the smart door 
-    def  stable_door(self):
+    def stable_door(self):
             self.power = True
             self.connected = True
             self.software =True
@@ -251,54 +249,54 @@ class SmartDoor(SmartHomeDevice):
             self.door = True
 
      #method to set a unstable state for the smart door
-     def unstable_door(self, value):
+    def unstable_door(self, value):
         match value:
             case 1:
             #device is completely down
-            self.power = False
-            self.connected = False
-            self.software =False
-            self.status = "unstable"
-            self.sound = None
-            self.volume = 0
-            self.sourceip = "XXX.XXX.XXX.XXX"
-            self.destip = "XXX.XXX.XXX.XXX"
-            self.port = 3000
-            self.working = False
-            self.locked = False
-            self.door = False
+                self.power = False
+                self.connected = False
+                self.software =False
+                self.status = "unstable"
+                self.sound = None
+                self.volume = 0
+                self.sourceip = "XXX.XXX.XXX.XXX"
+                self.destip = "XXX.XXX.XXX.XXX"
+                self.port = 3000
+                self.working = False
+                self.locked = False
+                self.door = False
 
 
             case 2:
             #device is working but not connected to the network
-            self.power = True
-            self.connected = False
-            self.software = True
-            self.status = "unstable"
-            self.sound = None
-            self.volume = 0
-            self.sourceip = "XXX.XXX.XXX.XXX"
-            self.destip = "XXX.XXX.XXX.XXX"
-            self.port = 88
-            self.working = False
-            self.locked = True
-            self.door = False
+                self.power = True
+                self.connected = False
+                self.software = True
+                self.status = "unstable"
+                self.sound = None
+                self.volume = 0
+                self.sourceip = "XXX.XXX.XXX.XXX"
+                self.destip = "XXX.XXX.XXX.XXX"
+                self.port = 88
+                self.working = False
+                self.locked = True
+                self.door = False
 
 
             case 3:
             #device is working but door is open and unlocked
-            self.power = True
-            self.connected = True
-            self.software = False
-            self.status = "unstable"
-            self.sound = None
-            self.volume = 0
-            self.sourceip = "192.168.22.29"
-            self.destip = "127.231.93.4"
-            self.port = 3000
-            self.working = False
-            self.locked = False
-            self.door = False
+                self.power = True
+                self.connected = True
+                self.software = False
+                self.status = "unstable"
+                self.sound = None
+                self.volume = 0
+                self.sourceip = "192.168.22.29"
+                self.destip = "127.231.93.4"
+                self.port = 3000
+                self.working = False
+                self.locked = False
+                self.door = False
 
     # def lock_door(self):
     #     if self.locked == false:
@@ -315,7 +313,7 @@ class SmartDoor(SmartHomeDevice):
         
 
 class SmartCamera(SmartHomeDevice):
-    def __init__(self, power=False, connected=False, software=False, status="stable", sound="Beep", sourceip="XXX.XXX.XXX.XXX", destip="XXX.XXX.XXX.XXX", port=8080, working=False, volume=50)
+    def __init__(self, power=False, connected=False, software=False, status="stable", sound="Beep", sourceip="XXX.XXX.XXX.XXX", destip="XXX.XXX.XXX.XXX", port=8080, working=False, volume=50):
         super().__init__(power=False, connected=False, software=False, status="stable", sound="Beep", sourceip="XXX.XXX.XXX.XXX", destip="XXX.XXX.XXX.XXX", port=8080, working=False, volume=50)
         self.capture = False
         self.motion = False
@@ -349,7 +347,7 @@ class SmartCamera(SmartHomeDevice):
             return True
         else:
             return False 
-def  stable_cam(self):
+    def  stable_cam(self):
             self.power = True
             self.connected = True
             self.software =True
@@ -366,61 +364,61 @@ def  stable_cam(self):
             self.covered = True
 
      #method to set a unstable state for the smart door
-     def unstable_cam(self, value):
+    def unstable_cam(self, value):
         match value:
             case 1:
             #device is completely down
-            self.power = False
-            self.connected = False
-            self.software =False
-            self.status = "unstable"
-            self.sound = None
-            self.volume = 0
-            self.sourceip = "XXX.XXX.XXX.XXX"
-            self.destip = "XXX.XXX.XXX.XXX"
-            self.port = 3000
-            self.working = False
-            self.capture = False
-            self.motion = False
-            self.focused = False 
-            self.covered = False
+                self.power = False
+                self.connected = False
+                self.software =False
+                self.status = "unstable"
+                self.sound = None
+                self.volume = 0
+                self.sourceip = "XXX.XXX.XXX.XXX"
+                self.destip = "XXX.XXX.XXX.XXX"
+                self.port = 3000
+                self.working = False
+                self.capture = False
+                self.motion = False
+                self.focused = False 
+                self.covered = False
 
             case 2:
             #device is working but not connected to the network
-            self.power = True
-            self.connected = False
-            self.software =True
-            self.status = "unstable"
-            self.sound = None
-            self.volume = 0
-            self.sourceip = "XXX.XXX.XXX.XXX"
-            self.destip = "XXX.XXX.XXX.XXX"
-            self.port = 88
-            self.working = False
-            self.working = True
-            self.capture = True
-            self.motion = True
-            self.focused = True 
-            self.covered = True
+                self.power = True
+                self.connected = False
+                self.software =True
+                self.status = "unstable"
+                self.sound = None
+                self.volume = 0
+                self.sourceip = "XXX.XXX.XXX.XXX"
+                self.destip = "XXX.XXX.XXX.XXX"
+                self.port = 88
+                self.working = False
+                self.working = True
+                self.capture = True
+                self.motion = True
+                self.focused = True 
+                self.covered = True
 
 
             case 3:
             #device is working but not capturing anything 
-            self.power = True
-            self.connected = True
-            self.software =False
-            self.status = "unstable"
-            self.sound = None
-            self.volume = 0
-            self.sourceip = "192.168.22.17"
-            self.destip = "127.231.93.10"
-            self.port = 3000
-            self.working = False
-            self.working = False
-            self.capture = False
-            self.motion = False
-            self.focused = False 
-            self.covered = False
+                self.power = True
+                self.connected = True
+                self.software =False
+                self.status = "unstable"
+                self.sound = None
+                self.volume = 0
+                self.sourceip = "192.168.22.17"
+                self.destip = "127.231.93.10"
+                self.port = 3000
+                self.working = False
+                self.working = False
+                self.capture = False
+                self.motion = False
+                self.focused = False 
+                self.covered = False
     # def capture(self):
     #     if self.is_capturing() == true:
     #         print("Starting live capture...")
