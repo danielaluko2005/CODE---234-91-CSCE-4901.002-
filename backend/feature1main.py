@@ -2,10 +2,10 @@
 import random
 from feature1 import SmartHomeDevice, SmartCamera, SmartThermo, SmartDoor
 
-new_device=SmartHomeDevice()
+newdevice=SmartHomeDevice()
 camera1=SmartCamera()
 thermo1=SmartThermo()
-front_door=SmartDoor()
+frontdoor=SmartDoor()
 
 """
 general attributes to track for all devices
@@ -98,7 +98,7 @@ for i in range(0, 10):
                         print(f"New Smart Thermostat Device: {thermo1.status}")
                         print(f"New Smart Front Door Device: {frontdoor.status}")
                         print(f"All smart devices are stable. System secured.")
-                        unstable_cases +=1
+                        stable_cases +=1
             case 3:
 
                 #variable to pick the random unstable case and varied IP
@@ -123,6 +123,7 @@ for i in range(0, 10):
                 if "unstable" in (newdevice.status,camera1.status, thermo1.status, frontdoor.status):
                     print("A device in the network has been compromised. System is not secured.")
                     print("Please run system recovery rountine and restart system.")
+                    unstable_cases +=1
             case 4:
                 #normal case, no issues over network
                 newdevice.stable_state()
@@ -181,6 +182,7 @@ for i in range(0, 10):
                 if "unstable" in (newdevice.status,camera1.status, thermo1.status, frontdoor.status):
                     print("A device in the network has been compromised. System is not secured.")
                     print("Please run system recovery rountine and restart system.")
+                    unstable_cases +=1
             
             case 7:
                 #normal case, no issues over network
@@ -239,6 +241,7 @@ for i in range(0, 10):
                 if "unstable" in (newdevice.status,camera1.status, thermo1.status, frontdoor.status):
                     print("A device in the network has been compromised. System is not secured.")
                     print("Please run system recovery rountine and restart system.")
+                    unstable_cases +=1
 
             case 10:
             #normal case, no issues over network
