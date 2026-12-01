@@ -2,10 +2,10 @@
 import random
 from feature1 import SmartHomeDevice, SmartCamera, SmartThermo, SmartDoor
 
-newdevice=SmartHomeDevice()
+new_device=SmartHomeDevice()
 camera1=SmartCamera()
 thermo1=SmartThermo()
-frontdoor=SmartDoor()
+front_door=SmartDoor()
 
 """
 general attributes to track for all devices
@@ -45,7 +45,7 @@ print("Good morning! We will now start device monitoring. This is your daily dev
 
 #sum accumulators to track the number of unstable cases and unstable cases 
 unstable_cases = 0
-stable_cases =0
+stable_cases = 0
 allDown = 0
 workNoConnect = 0
 invalidRead= 0
@@ -80,6 +80,7 @@ for i in range(0, 10):
                         print(f"New Smart Thermostat Device: {thermo1.status}")
                         print(f"New Smart Front Door Device: {frontdoor.status}")
                         print(f"All smart devices are stable. System secured.")
+                        stable_cases += 1
 
             case 2:
                 #normal case, no issues over network
@@ -97,6 +98,7 @@ for i in range(0, 10):
                         print(f"New Smart Thermostat Device: {thermo1.status}")
                         print(f"New Smart Front Door Device: {frontdoor.status}")
                         print(f"All smart devices are stable. System secured.")
+                        unstable_cases +=1
             case 3:
 
                 #variable to pick the random unstable case and varied IP
@@ -137,6 +139,7 @@ for i in range(0, 10):
                         print(f"New Smart Thermostat Device: {thermo1.status}")
                         print(f"New Smart Front Door Device: {frontdoor.status}")
                         print(f"All smart devices are stable. System secured.")
+                        stable_cases += 1
             case 5:
                 #normal case, no issues over network
                 newdevice.stable_state()
@@ -153,6 +156,7 @@ for i in range(0, 10):
                         print(f"New Smart Thermostat Device: {thermo1.status}")
                         print(f"New Smart Front Door Device: {frontdoor.status}")
                         print(f"All smart devices are stable. System secured.")
+                        stable_cases += 1
             case 6:
                 #variable to pick the random unstable case and varied IP
                 #variable to pick the random unstable case and varied IP
@@ -194,6 +198,7 @@ for i in range(0, 10):
                         print(f"New Smart Thermostat Device: {thermo1.status}")
                         print(f"New Smart Front Door Device: {frontdoor.status}")
                         print(f"All smart devices are stable. System secured.")
+                        stable_cases += 1
             case 8:
                 #normal case, no issues over network
                 newdevice.stable_state()
@@ -210,8 +215,9 @@ for i in range(0, 10):
                         print(f"New Smart Thermostat Device: {thermo1.status}")
                         print(f"New Smart Front Door Device: {frontdoor.status}")
                         print(f"All smart devices are stable. System secured.")
+                        stable_cases += 1
             case 9:
-                    #variable to pick the random unstable case and varied IP
+                #variable to pick the random unstable case and varied IP
                 varNewD= random.randrange(1, 3)
                 varCam= random.randrange(1, 3)
                 varThermo= random.randrange(1, 3)
@@ -250,6 +256,7 @@ for i in range(0, 10):
                         print(f"New Smart Thermostat Device: {thermo1.status}")
                         print(f"New Smart Front Door Device: {frontdoor.status}")
                         print(f"All smart devices are stable. System secured.")
+                        stable_cases += 1
 
     #final status check after full day of device monitoring
 
