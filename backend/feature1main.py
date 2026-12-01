@@ -265,6 +265,7 @@ for i in range(0, 10):
 
     #if (i == 23 and j == 45):
 
+total_cases =unstable_cases + stable_cases
 if (i == 9 and j == 9):
         print("Daily device status check complete.\n Time," + str(i) + ":" + str(j) + " PM")
         print("This is the daily device status check report for all network devices.")
@@ -274,7 +275,10 @@ if (i == 9 and j == 9):
         print("The devices were working but not connected for", workNoConnect, "cases.")
         print("The devices were not working but connected for", invalidRead, "cases.")
         print("The network system had", stable_cases, "stable cases.")
-        print("The system remained secure for", (stable_cases/10)*100, "'%'of the time.")
-        print("The system remained unsecure for", (unstable_cases/10)*100, "'%' of the time.")
+        perc_stable=(stable_cases/total_cases) *100
+        perc_unstable=(unstable_cases/total_cases) *100
+        print(f"The system remained secure {perc_stable: .2f} % of the time.")
+        print(f"The system remained unsecure {perc_unstable: .2f} % of the time.")
         print("-----------------------------END OF REPORT-----------------------------")
+
 
