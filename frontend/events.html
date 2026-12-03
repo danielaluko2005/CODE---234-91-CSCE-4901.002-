@@ -106,6 +106,20 @@
                 </div>
             </div>
 
+            <div class="sound-controls" role="group" aria-label="Sound alerts">
+                <label class="sound-toggle" for="soundToggle">
+                    <input type="checkbox" id="soundToggle">
+                    Sound alerts
+                </label>
+                <label class="sound-volume" for="soundVolume">
+                    Volume
+                    <input type="range" id="soundVolume" min="0" max="100" value="60">
+                </label>
+                <button type="button" class="secondary-btn" data-sample-severity="normal">Hear normal</button>
+                <button type="button" class="secondary-btn" data-sample-severity="unusual">Hear unusual</button>
+                <button type="button" class="secondary-btn" data-sample-severity="threat">Hear threat</button>
+            </div>
+
             <div class="filter-actions">
                 <button id="resetFiltersButton" type="button" class="secondary-btn">
                     Reset Filters
@@ -215,6 +229,7 @@
         </nav>
     </main>
 
+    <script src="sound-alerts.js"></script>
     <script src="events.js"></script>
 </body>
 </html>
