@@ -393,6 +393,7 @@ function renderEventDetails(event) {
     if (announcer) {
         const portText = event.port == null ? "no port" : `port ${event.port}`;
         announcer.textContent =
+            `${event.severity} level. ` +
             `Selected ${getEventTypeLabel(event.eventType).toLowerCase()} for ${event.deviceName}: ` +
             `${event.activity}, ${event.direction}, from ${event.sourceIp} to ${event.destinationIp} ` +
             `on ${portText} via ${event.protocol}.`;
@@ -420,6 +421,26 @@ function selectEventById(eventId) {
             control.removeAttribute("aria-current");
         }
     });
+}
+
+// R4: play a sound only when the user picks an event,
+// not when the list redraws after a search or filter change.
+function selectEventByUser(eventId) {
+    selectEventById(eventId);
+    const found = allEvents.find(item => item.id === eventId);
+    if (found) {
+        playAlertIfEnabled(found.severity);
+    }
+}
+
+function getSoundVolume() {
+    return Number(document.getElementById("soundVolume").value) / 100;
+}
+
+function playAlertIfEnabled(severity) {
+    if (document.getElementById("soundToggle").checked) {
+        playSeverityTone(severity, getSoundVolume());
+    }
 }
 
 function renderEventCardsAndTable(events) {
@@ -474,11 +495,11 @@ function renderEventCardsAndTable(events) {
             </div>
         `;
 
-        card.addEventListener("click", () => selectEventById(event.id));
+        card.addEventListener("click", () => selectEventByUser(event.id));
         card.addEventListener("keydown", e => {
             if (e.key === "Enter" || e.key === " ") {
                 e.preventDefault();
-                selectEventById(event.id);
+                selectEventByUser(event.id);
             }
         });
         cardList.appendChild(card);
@@ -515,7 +536,7 @@ function renderEventCardsAndTable(events) {
             `Inspect ${event.deviceName}, ${eventTypeLabel}: ${event.activity}`
         );
 
-        row.addEventListener("click", () => selectEventById(event.id));
+        row.addEventListener("click", () => selectEventByUser(event.id));
         tableBody.appendChild(row);
     });
 
@@ -608,6 +629,13 @@ document.getElementById("eventSearchInput").addEventListener("input", applyEvent
 document.getElementById("protocolFilterSelect").addEventListener("change", applyEventFilters);
 document.getElementById("severityFilterSelect").addEventListener("change", applyEventFilters);
 document.getElementById("eventTypeFilterSelect").addEventListener("change", applyEventFilters);
+
+// R4: sample buttons let the user learn the three sounds
+document.querySelectorAll("[data-sample-severity]").forEach(button => {
+    button.addEventListener("click", () => {
+        playSeverityTone(button.dataset.sampleSeverity, getSoundVolume());
+    });
+});
 
 document.getElementById("resetFiltersButton").addEventListener("click", () => {
     document.getElementById("eventSearchInput").value = "";
