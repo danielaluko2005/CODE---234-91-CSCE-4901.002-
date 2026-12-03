@@ -1,432 +1,553 @@
 
-# CODE---234-91-CSCE-4901.002-
+# DOME ALERT — Network IoT Detection
 
-# 🛡️ Real-Time Network Intrusion Detection & Anomaly Monitoring System
+**University of North Texas | CSCE 4901 Capstone | Fall 2026 Semester Summary**
 
-> A cybersecurity capstone project focused on detecting suspicious network activity in a controlled environment using network monitoring, rule-based detection, and optional machine learning.
+DOME ALERT is a capstone project focused on monitoring smart-home and IoT network activity, recording network events, and developing a user-friendly interface for reviewing activity and potential security concerns.
 
-## 📌 Project Overview
+The team is working toward a **Network IoT Detection mobile application**. The current implementation includes an HTML, CSS, and JavaScript frontend prototype connected to a Python/FastAPI backend for local API testing.
 
-This project is a real-time Network Intrusion Detection System (IDS) designed to monitor network activity and identify suspicious or potentially malicious behavior.
+The project is under active development, with initial frontend features and backend integration completed during Fall 2026.
 
-The system will collect network traffic information, analyze network behavior, detect selected attack patterns, and provide security alerts through a web-based dashboard. The initial version will focus on rule-based detection, with machine-learning-based anomaly detection planned as an optional enhancement.
+---
 
-The project will be developed and tested in an isolated and controlled environment to ensure that all security testing is authorized and does not affect external networks.
+## Project Overview
 
-## 🎯 Project Goals
+DOME ALERT aims to help users monitor connected IoT devices, review network activity, and identify potentially suspicious behavior.
 
-The main goals of this project are to:
+The system is designed to collect network-event information, process activity records, store event history, and present monitoring information through an accessible interface.
 
-* 🔍 Monitor network activity in real time
-* 🚨 Detect suspicious network behavior
-* 🛡️ Identify selected cybersecurity attack patterns
-* 📊 Provide a clear security monitoring dashboard
-* 🗃️ Store and analyze security incidents
-* 🧠 Explore machine learning for anomaly detection
-* 🧪 Evaluate the accuracy and effectiveness of the detection system
-* 🔐 Develop the system using secure software development practices
+The long-term goal is to provide a mobile application that supports IoT network visibility and security monitoring.
 
-## ⚙️ How It Works
+### Project Objectives
 
-```text
-                    ┌──────────────────┐
-                    │   Network / IoT  │
-                    │     Devices      │
-                    └────────┬─────────┘
-                             │
-                             ▼
-                    ┌──────────────────┐
-                    │ Network Traffic  │
-                    │    Monitoring    │
-                    └────────┬─────────┘
-                             │
-                             ▼
-                    ┌──────────────────┐
-                    │ Feature / Data   │
-                    │    Extraction    │
-                    └────────┬─────────┘
-                             │
-                             ▼
-                ┌──────────────────────────┐
-                │     Detection Engine     │
-                │                          │
-                │  • Rule-Based Detection  │
-                │  • Anomaly Detection     │
-                └────────────┬─────────────┘
-                             │
-                             ▼
-                    ┌──────────────────┐
-                    │ Security Alerts  │
-                    └────────┬─────────┘
-                             │
-                    ┌────────┴────────┐
-                    ▼                 ▼
-             ┌─────────────┐   ┌─────────────┐
-             │  Database   │   │  Dashboard  │
-             └─────────────┘   └─────────────┘
-```
+- Monitor network activity from authorized IoT devices.
+- Display monitoring status and connected-device information.
+- Record and display network events.
+- Provide searchable event history and detailed network metadata.
+- Identify unusual or suspicious network behavior.
+- Integrate frontend and backend components.
+- Evaluate network monitoring and security detection in a controlled environment.
+- Extend the current prototype into a mobile application.
 
-## 🔎 Initial Detection Scenarios
+---
 
-The first version of the system will focus on a limited number of controlled scenarios, including:
+## Team Members and Contributions
 
-* 🔎 Port scanning
-* 🔑 Repeated authentication attempts
-* 🌐 Unusual connection patterns
-* 📈 Abnormal network traffic volume
-* ⚠️ Other selected network behaviors identified during development
+The following responsibilities reflect development work documented in the repository during Fall 2026.
 
-Additional detection scenarios may be added depending on project progress and available hardware.
+| Team Member | Responsibilities and Contributions |
+| --- | --- |
+| **Tanya Vankayalapati** | Feature 1 — Home Monitoring Dashboard frontend development, responsive interface design, dynamic metrics, network activity display, API integration preparation, event-data processing, frontend testing, and final frontend-backend integration. |
+| **Anirudh** | Feature 2 — Network Events page development, event history, search and filtering, event details, navigation, and Events page styling. |
+| **Edidiong (Didi) Gabriel** | Python backend development, device monitoring and simulation components, backend logic implementation, updates, and refactoring. |
+| **Daniel Aluko** | GitHub repository setup, project documentation, backend implementation updates, and repository collaboration. |
 
-## 🧠 Detection Approach
+### Individual Development Contributions
 
-The project will begin with a **rule-based detection system**.
+**Tanya Vankayalapati — Feature 1: Home Monitoring Dashboard**
 
-For example, if one device attempts to connect to a large number of different ports within a short period of time, the system may identify the behavior as a possible port scan.
+- Developed the Home Monitoring Dashboard frontend.
+- Implemented monitoring status indicators.
+- Added connected-device and network-event metrics.
+- Developed recent network activity display.
+- Improved layout responsiveness and accessibility.
+- Implemented loading, empty, and error states.
+- Added retry functionality for failed data requests.
+- Developed frontend event normalization and data-processing utilities.
+- Created API configuration and request-handling components.
+- Implemented Demo, Mock API, and Live Backend modes.
+- Added manual refresh and optional automatic refresh.
+- Implemented request timeouts and error handling.
+- Added frontend regression tests and API integration tests.
+- Integrated the Home Dashboard with the FastAPI backend.
+- Resolved Git merge conflicts during final integration.
+- Configured frontend-backend communication and verified successful API responses.
 
-The detection engine will analyze information such as:
+**Anirudh — Feature 2: Network Events**
 
-* Source IP address
-* Destination IP address
-* Source port
-* Destination port
-* Network protocol
-* Timestamp
-* Number of connections
-* Packet statistics
-* Connection frequency
+- Developed the Network Events page interface.
+- Added event history presentation.
+- Implemented event search and filtering.
+- Added protocol, event-type, and activity-status filters.
+- Developed detailed event inspection.
+- Implemented event cards and structured event tables.
+- Added navigation between the Home Dashboard and Events page.
+- Prepared the Events page to process backend event data.
 
-After the rule-based system is functioning correctly, the team may implement a machine-learning-based anomaly detector to identify network behavior that differs from established normal activity.
+**Edidiong (Didi) Gabriel — Backend Development**
 
-## 💻 Technology Stack
+- Developed and updated Python backend components.
+- Worked on device-monitoring and simulation functionality.
+- Implemented and refined backend processing logic.
+- Improved backend structure and variable consistency.
+- Contributed backend updates through the shared GitHub repository.
 
-### Backend
+**Daniel Aluko — Repository and Backend Development**
 
-* 🐍 Python
-* ⚡ FastAPI
+- Established the initial GitHub repository.
+- Contributed to project documentation and repository organization.
+- Worked on backend implementation updates.
+- Supported repository and branch integration activities.
 
-### Network Monitoring
+Team members collaborated on project development and integration. Shared components retain their original authorship in Git history.
 
-* 📡 Scapy
-* 🐧 Linux
-* 🔬 Wireshark for testing and analysis
+---
+
+## Technology Stack
 
 ### Frontend
 
-* ⚛️ React
-* 📘 TypeScript
+- HTML5
+- CSS3
+- JavaScript
+- Visual Studio Code
+- Live Server
 
-### Database
+The current frontend is a browser-based prototype. Android/mobile application development remains a future project phase.
 
-* 🗄️ PostgreSQL
+### Backend
 
-### Machine Learning
-
-* 🤖 scikit-learn
-
-### Development & Deployment
-
-* 🐳 Docker
-* 🌿 Git
-* 🐙 GitHub
-
-> The technology stack may change as the project develops and after consultation with our capstone professor.
-
-## 🖥️ Planned Features
+- Python
+- FastAPI
+- Uvicorn
+- SQLAlchemy
 
 ### Network Monitoring
 
-* Real-time network activity monitoring
-* IP and port tracking
-* Protocol identification
-* Connection monitoring
-* Network traffic statistics
+- Scapy
+- Network packet parsing components
+- Monitoring services
+- Event-processing utilities
 
-### Threat Detection
+### Database
 
-* Port scan detection
-* Repeated authentication attempt detection
-* Suspicious connection detection
-* Abnormal traffic detection
-* Severity classification
+- SQLite
 
-### Security Dashboard
+### Testing and Collaboration
 
-* Real-time alerts
-* Source and destination information
-* Attack classification
-* Severity levels
-* Incident history
-* Network activity statistics
-* Security event search
+- Pytest
+- JavaScript browser tests
+- Node.js test runner
+- Git
+- GitHub
 
-### Optional Features
+React, TypeScript, PostgreSQL, Docker, and machine-learning technologies appeared in the initial project proposal but are not confirmed components of the current working implementation.
 
-* Machine-learning anomaly detection
-* Automated risk scoring
-* Simulated incident response
-* Additional IoT-specific detection
-* Advanced network visualization
+---
 
-## 🧪 Testing Environment
+## System Architecture
 
-All security testing will be performed in a **controlled and isolated environment**.
+The intended network monitoring architecture is:
 
-The team plans to investigate the use of:
+```text
+           IoT / Smart Home Devices
+                      |
+                      v
+              Network Monitoring
+                      |
+                      v
+             Packet Data Processing
+                      |
+                      v
+              FastAPI Backend
+                      |
+                      v
+             Network Event Storage
+                      |
+                      v
+               REST API Routes
+                      |
+                      v
+                DOME ALERT
+             Frontend Application
+                      |
+              -----------------
+              |               |
+              v               v
+       Home Dashboard    Network Events
+```
 
-* Raspberry Pi devices
-* ESP32 or similar IoT development boards
-* Virtual machines
-* Test routers or network switches
-* Other available university equipment
+The frontend-to-backend API connection has been verified locally.
 
-The exact hardware configuration will be determined after meeting with our capstone professor and reviewing available resources.
+The complete network capture, event classification, and device-discovery pipeline requires further testing.
 
-## 🔐 Security & Ethical Considerations
+---
 
-This project is intended for educational and research purposes.
+## Fall 2026 Development Progress
 
-All testing will be performed only on systems and devices that the team is authorized to use.
+### Sprint 1 — Initial Development
 
-The project will:
+Sprint 1 focused on initial project development and frontend implementation.
 
-* Use an isolated testing environment
-* Avoid scanning unauthorized networks
-* Use controlled attack simulations
-* Avoid disrupting university production networks
-* Protect collected network information
-* Clearly document testing procedures
+Completed work included:
 
-## 👥 Team
+- Setting up the shared GitHub repository.
+- Creating the initial Home Dashboard interface.
+- Developing the dashboard's HTML structure.
+- Implementing initial CSS styling.
+- Adding monitoring information and network activity demonstrations.
+- Establishing the foundation for frontend and backend development.
 
-| Member        | Responsibility                      |
-| ------------- | ----------------------------------- |
-| Team Member 1 | Network & IoT Infrastructure        |
-| Team Member 2 | Backend & Database                  |
-| Team Member 3 | Detection Engine & Machine Learning |
-| Team Member 4 | Frontend & System Integration       |
+### Sprint 2 — Dashboard Improvements and Events Page
 
-> Team responsibilities may be adjusted as the project progresses.
+Sprint 2 focused on improving frontend functionality and developing the network-event interface.
 
-## 📅 Development Plan
+**Home Dashboard improvements:**
 
-### Sprint 1 — Planning & Research
+- Dynamic device and event counts.
+- Recent network activity display.
+- Event timestamps.
+- Responsive frontend styling.
+- Accessibility improvements.
+- Loading and error states.
+- Empty-state handling.
+- Retry functionality.
+- Safe rendering of network-event information.
 
-* [ ] Meet with capstone professor
-* [ ] Determine available hardware
-* [ ] Define project requirements
-* [ ] Finalize project scope
-* [ ] Research existing IDS solutions
-* [ ] Identify attack scenarios
-* [ ] Design system architecture
-* [ ] Set up GitHub repository
+**Network Events page:**
 
-### Sprint 2 — Network Monitoring
+- Network event history interface.
+- Event details and metadata.
+- Search and filtering controls.
+- Protocol and severity filtering.
+- Event cards and data table.
+- Navigation between application pages.
 
-* [ ] Set up controlled network
-* [ ] Configure test devices
-* [ ] Implement network traffic collection
-* [ ] Collect normal network activity
-* [ ] Establish initial network baseline
+**Testing:**
 
-### Sprint 3 — Detection Engine
+- Added 18 browser-based dashboard regression tests.
 
-* [ ] Implement port scan detection
-* [ ] Implement authentication attempt detection
-* [ ] Implement suspicious connection detection
-* [ ] Create severity levels
-* [ ] Test detection rules
+### Sprint 3 — API Integration and Testing
 
-### Sprint 4 — Backend & Database
+Sprint 3 focused on preparing the frontend to process backend data and completing the initial frontend-backend integration.
 
-* [ ] Develop FastAPI backend
-* [ ] Create database schema
-* [ ] Store security events
-* [ ] Implement API endpoints
-* [ ] Connect detection engine to backend
+**Frontend API development:**
 
-### Sprint 5 — Dashboard
+- Created an API client for network events.
+- Added configurable backend endpoint paths.
+- Implemented event normalization.
+- Supported alternative backend field names.
+- Added timestamp validation.
+- Implemented event sorting and duplicate removal.
+- Added event filtering and summary calculations.
+- Implemented HTTP error handling and request timeouts.
 
-* [ ] Develop React dashboard
-* [ ] Display live network activity
-* [ ] Display security alerts
-* [ ] Add incident history
-* [ ] Add statistics and visualizations
+**Dashboard functionality:**
 
-### Sprint 6 — Integration & Testing
+- Added Demo Data, Mock API, and Live Backend options.
+- Implemented manual data refresh.
+- Added optional automatic refresh every 15 seconds.
+- Implemented automatic refresh suspension when the browser tab is hidden.
+- Added last successful refresh timestamp.
+- Improved error recovery and retry behavior.
+- Distinguished API connection status from actual network scanning.
 
-* [ ] Connect all system components
-* [ ] Run controlled attack scenarios
-* [ ] Measure detection performance
-* [ ] Identify false positives
-* [ ] Fix system issues
+**Frontend testing:**
 
-### Sprint 7+ — Advanced Features
+- Added 21 Sprint 3 browser regression checks.
+- Added 11 Node.js tests for event processing and simulated API integration.
 
-* [ ] Implement anomaly detection
-* [ ] Evaluate machine-learning model
-* [ ] Add additional detection scenarios
-* [ ] Improve dashboard
-* [ ] Complete final system evaluation
+**Backend integration:**
 
-## 📊 Evaluation
+- Integrated the backend code with the latest frontend changes.
+- Resolved Git merge conflicts.
+- Configured CORS for local frontend-backend communication.
+- Updated the frontend API configuration.
+- Connected the Home Dashboard to the FastAPI backend.
+- Started the backend successfully in the local development environment.
+- Executed backend unit tests.
+- Verified successful API communication through the Home Dashboard.
 
-The final system will be evaluated using metrics such as:
+The backend unit test execution produced:
 
-* Detection accuracy
-* Detection time
-* False positive rate
-* False negative rate
-* Number of correctly detected scenarios
-* System resource usage
-* Dashboard response time
+```text
+9 passed, 1 warning
+```
 
-The team will use controlled experiments to compare the system's behavior under normal and suspicious network conditions.
+The Home Dashboard successfully received an API response and displayed:
 
-## 🚧 Current Status
+```text
+Monitoring Status: Live Monitoring
 
-**Project Phase:** Initial Planning & Research
+Received 0 events from the backend API.
 
-### Current Priorities
+Backend Connection: Connected
 
-* 📅 Schedule meeting with capstone professor
-* 🧰 Determine available IoT and networking hardware
-* 📝 Finalize project requirements
-* 🏗️ Design initial system architecture
-* 🔬 Research existing IDS technologies
-* 🧪 Define controlled testing scenarios
+Network Events: 0
 
-## ⚠️ Disclaimer
+Network Scan: Not verified
+```
 
-This project is developed for educational purposes as part of a university capstone project.
+This confirms successful frontend-to-backend API communication.
 
-All cybersecurity testing will be performed in controlled environments on systems that the team is authorized to access. The project is not intended to be used for unauthorized network scanning, monitoring, or attacks.
+Zero recorded events means the API did not return any stored network activity during that test. Actual network packet capture and device discovery were not verified.
 
-## 🚀 Sprint 3 — Frontend Development & Integration Progress
+### Sprint 3 Integration Pull Request
 
-The team has continued developing DOME ALERT through the implementation of the Home Dashboard, Network Events page, backend device monitoring components, and frontend testing.
+The integration work was merged into the main repository through:
 
-The original development plan above represents the initial project proposal. The current frontend prototype is being developed using HTML, CSS, and JavaScript, while the backend work is being developed in Python.
+**Pull Request #3 — Feature/final integration**
 
-### 🖥️ Home Dashboard Development
+https://github.com/danielaluko2005/CODE---234-91-CSCE-4901.002-/pull/3
 
-The Home Dashboard provides a monitoring interface for viewing connected-device information and recent network events.
+The pull request included backend integration, merge synchronization, and frontend-backend connectivity changes.
 
-The current implementation includes:
+---
 
-* 📡 Monitoring status and backend connection indicators
-* 📱 Connected-device and network event counts
-* 🌐 Source and destination IP address information
-* 🔍 Network protocols, ports, and event activity
-* 🕒 Event timestamps and recent activity
-* ⚠️ Loading, empty, and error states
-* 🔄 Retry functionality for failed data requests
-* 🛡️ Safe rendering of event information
-* 📱 Responsive layout and accessible interface elements
+## Current Implemented Features
 
-The dashboard initially uses simulated network events while backend integration is being developed.
+### Feature 1 — Home Monitoring Dashboard
 
-### 🔗 Sprint 3 API Integration Preparation
+The Home Dashboard includes:
 
-Sprint 3 focuses on preparing the Home Dashboard to receive backend event data and improving the frontend's data processing and testing.
+- Monitoring status display.
+- Backend connection indicator.
+- Connected-device count.
+- Network-event count.
+- Recent network activity.
+- Event metadata display.
+- Demo data mode.
+- Mock API mode.
+- Live Backend mode.
+- Manual data refresh.
+- Optional automatic refresh.
+- Loading, empty, and error handling.
+- Navigation to the Network Events page.
 
-The following frontend functionality has been implemented:
+### Feature 2 — Network Events
 
-* Event normalization for different backend field names
-* Validation of event records and timestamps
-* Event type and severity handling
-* Duplicate event removal
-* Sorting of recent events by timestamp
-* Event filtering and device-count calculations
-* API configuration and request handling
-* Request cancellation, timeouts, and HTTP error handling
-* Mock API responses for frontend testing
-* Separate Demo, Mock API, and Live Backend options
-* Manual data refresh and Retry functionality
-* Optional automatic refresh at 15-second intervals
-* Automatic polling suspension when the browser tab is hidden
-* Display of the last successful data refresh time
+The Network Events interface includes:
 
-The frontend supports a simulated API response mode so integration behavior can be tested without requiring a running backend.
+- Network event history.
+- Detailed network-event table.
+- Source IP and destination IP display.
+- Network protocol and port information.
+- Event activity and timestamps.
+- Search by device, IP, port, or activity.
+- Protocol filtering.
+- Event-type filtering.
+- Activity-status filtering.
+- Reset Filters functionality.
+- Individual event inspection.
+- Navigation to the Home Dashboard.
 
-The Live Backend option is available for integration testing once the backend API is ready and its endpoints and response format are confirmed.
+The interface has been implemented, while full verification against populated live backend event records remains future work.
 
-### 🧪 Frontend Testing
+### Backend API
 
-Automated testing has been added to verify the functionality of the dashboard and its data processing.
+The integrated backend includes:
 
-The available test suites include:
+- FastAPI application.
+- Network monitoring routes.
+- Network event routes.
+- Database initialization.
+- Event storage and retrieval components.
+- Packet-processing components.
+- Monitoring services.
+- Backend unit tests.
 
-* **Sprint 2 Dashboard Tests:** 18 browser-based regression tests
-* **Sprint 3 Browser Tests:** 21 checks for event normalization, filtering, API responses, and polling
-* **Sprint 3 Node Tests:** 11 tests covering event processing and simulated API responses
+The backend can be started locally and responds to API requests.
 
-The Sprint 2 tests have been run successfully. Sprint 3 browser tests and live backend integration require separate verification in the development environment.
+---
 
-### ⚙️ Running the Frontend
+## Testing
 
-1. Clone or download the repository.
-2. Open the project folder in Visual Studio Code.
-3. Install and enable the Live Server extension.
-4. Open `frontend/space.html` using Live Server.
-5. The Home Dashboard opens with Sprint 2 demo data.
-6. Select Mock API response to test the Sprint 3 frontend data-processing functionality.
-7. Use Refresh Data to reload events.
-8. Use the optional auto-refresh control to test periodic updates.
+### Sprint 2 Frontend Tests
 
-The Live Backend option requires a functioning backend server and compatible API responses.
-
-### 🧪 Running the Tests
-
-**Sprint 2 Dashboard Tests**
-
-Open the following file using Live Server:
+Location:
 
 `frontend/tests/index.html`
 
-Click **Run All Tests** to execute the 18 dashboard regression tests.
+Contains 18 browser-based regression checks covering Home Dashboard functionality.
 
-**Sprint 3 Browser Tests**
+### Sprint 3 Browser Tests
 
-Open the following file using Live Server:
+Location:
 
 `frontend/sprint3/tests/index.html`
 
-Click **Run Sprint 3 Tests** to execute the 21 browser test cases.
+Contains 21 browser tests for frontend event handling, processing, and integration-related behavior.
 
-**Sprint 3 Node Tests**
+### Sprint 3 Node.js Tests
 
-From the repository root, run:
+Run from the repository root:
 
 ```bash
 node --test frontend/sprint3/tests/event-tools.test.mjs frontend/sprint3/tests/api-integration.test.mjs
 ```
 
-These tests validate frontend processing and simulated API behavior. Testing against the actual backend must be completed separately.
+The available Node.js tests cover event processing and simulated API responses.
 
-### 🔌 Backend Integration Requirements
+### Backend Tests
 
-The frontend currently uses the following provisional API configuration:
+Run from:
 
-* Base URL: `http://127.0.0.1:8000`
-* Network events endpoint: `/api/events`
-* System status endpoint: `/api/status`
+`backend/network-monitor`
 
-These endpoints must be confirmed with the backend developers before live integration.
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+```
 
-The backend must provide the agreed event response structure and allow requests from the frontend development server.
+Local backend test result:
 
-### 📌 Remaining Sprint 3 Integration Work
+```text
+9 passed, 1 warning
+```
 
-The remaining integration tasks include:
+### Integration Testing
 
-* [ ] Confirm backend API endpoints and response fields
-* [ ] Verify the backend starts and runs without errors
-* [ ] Configure CORS for frontend requests
-* [ ] Connect the Home Dashboard to a working backend
-* [ ] Verify device and network event data from backend responses
-* [ ] Test connection errors and recovery with the actual server
-* [ ] Run and record all Sprint 3 test results
-* [ ] Complete end-to-end frontend and backend integration testing
+The following integration behavior was verified locally:
 
-The frontend integration components are prepared, but successful connection to a functioning backend and actual network monitoring have not yet been verified.
+- FastAPI application startup.
+- Backend API accessibility.
+- Home Dashboard requests to the backend.
+- Successful event API response handling.
+- Dashboard backend connection indicator.
+- Empty event-data handling.
+
+The verification did not establish live packet capture or complete threat-detection functionality.
+
+---
+
+## Running the Project Locally
+
+### Step 1 — Clone the Repository
+
+```bash
+git clone https://github.com/danielaluko2005/CODE---234-91-CSCE-4901.002-.git
+```
+
+Open the downloaded project in Visual Studio Code.
+
+### Step 2 — Start the Backend
+
+Open PowerShell in the repository root:
+
+```powershell
+cd backend/network-monitor
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe run.py
+```
+
+Keep this terminal running.
+
+The backend should start at:
+
+`http://127.0.0.1:8000`
+
+### Step 3 — Verify Backend Endpoints
+
+Open these URLs in your browser:
+
+**Health endpoint**
+
+`http://127.0.0.1:8000/health`
+
+**Network events endpoint**
+
+`http://127.0.0.1:8000/api/events`
+
+**Monitoring status endpoint**
+
+`http://127.0.0.1:8000/api/monitor/status`
+
+A successful event response may contain an empty array if no network events are stored.
+
+### Step 4 — Open the Frontend
+
+In Visual Studio Code:
+
+1. Open `frontend/space.html`.
+2. Select **Open with Live Server**.
+3. Open the DOME ALERT Home Dashboard.
+4. Locate the Sprint 3 Data Connection section.
+5. Select **Live backend (when ready)**.
+6. Click **Refresh data**.
+
+When the backend is available, the dashboard should receive a response from the API.
+
+### Step 5 — Open the Events Page
+
+Open:
+
+`frontend/events.html`
+
+The Events page includes a separate backend-mode configuration in `frontend/events.js`.
+
+Its search, filtering, event inspection, and live-data functionality should be verified using populated event records.
+
+---
+
+## End-of-Semester Project Status
+
+| Component | Status |
+| --- | --- |
+| Home Monitoring Dashboard | Implemented |
+| Network Events page | Implemented |
+| Frontend API integration components | Implemented |
+| FastAPI backend | Integrated into repository |
+| Backend unit testing | 9 tests passed |
+| Home Dashboard to backend API connection | Successfully verified |
+| Live event data collection | Not yet verified |
+| Actual IoT device scanning | Not yet verified |
+| Full threat detection | Future development and testing |
+| Android/mobile application | Planned for next phase |
+
+The main achievement of Sprint 3 was establishing a successful connection between the frontend Home Dashboard and the FastAPI backend.
+
+---
+
+## Next Semester — Planned Work
+
+The next development phase will focus on completing the remaining integration and monitoring functionality.
+
+Key priorities include:
+
+- Verify network packet capture in an authorized testing environment.
+- Configure any required packet-capture drivers and permissions.
+- Collect and store representative network events.
+- Verify accurate event information from connected devices.
+- Complete end-to-end Events page testing.
+- Improve event classification and device identification.
+- Validate suspicious activity detection.
+- Continue mobile application development.
+- Integrate remaining frontend and backend functionality.
+- Conduct full system testing and prepare the final capstone demonstration.
+
+---
+
+## Security and Ethical Considerations
+
+DOME ALERT is developed for educational and research purposes.
+
+All network monitoring and security testing must be performed on authorized devices and networks.
+
+The project will:
+
+- Use controlled testing environments.
+- Avoid unauthorized monitoring or scanning.
+- Protect collected network and device information.
+- Avoid disrupting university or production networks.
+- Document testing procedures and limitations.
+- Follow responsible cybersecurity development practices.
+
+---
+
+## Semester Summary
+
+During Fall 2026, the DOME ALERT team completed substantial frontend development, backend implementation, testing infrastructure, and initial system integration.
+
+The Home Monitoring Dashboard and Network Events interfaces were implemented, and the frontend was prepared to process backend event responses.
+
+The team also integrated a FastAPI backend, and the Home Dashboard successfully communicated with the backend through the network events API.
+
+This establishes a foundation for the next semester, when development will focus on real network monitoring, complete event integration, threat detection, and the planned mobile application.
+
+**Fall 2026 Status: Sprint 1–3 development completed with initial frontend-backend API integration verified.**
+
+**Project: DOME ALERT — Network IoT Detection**
+
+**Course: CSCE 4901 — University of North Texas**
