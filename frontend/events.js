@@ -1,4 +1,4 @@
-const USE_BACKEND = false;
+const USE_BACKEND = true;
 
 // F2: the kinds of device data we record.
 // These keys must match the "event_type" values the backend sends.
