@@ -234,3 +234,45 @@
         padding: 14px;
     }
 }
+
+/* R4: sound alert controls */
+.sound-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--dashboard-border);
+}
+
+.sound-toggle,
+.sound-volume {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--dashboard-text);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sound-toggle input {
+    width: 20px;
+    height: 20px;
+}
+
+.sound-volume input {
+    width: 120px;
+}
+
+.sound-controls input:focus-visible,
+.sound-controls button:focus-visible {
+    outline: 3px solid var(--dashboard-primary);
+    outline-offset: 2px;
+}
+
+/* Keep light buttons readable on hover (style.css makes every hovered button dark) */
+.events-filter-card .secondary-btn:hover {
+    background: #e8eef7;
+}
